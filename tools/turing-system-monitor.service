@@ -1,5 +1,5 @@
 [Unit]
-Description=Turing Smart Screen
+Description=Turing System Monitor
 Requires=network-online.target
 After=network-online.target
 
@@ -10,12 +10,15 @@ Type=simple
 ; There is no reason to run this program as root, just use your username
 User=YOUR_USERNAME_HERE
 
+; Directory of the program: it contains main, config.json and res/ (the Linux package extracted, or the root of the
+; repository with ExecStart=/opt/turing-system-monitor/build/bin/main after "make").
+; The program writes its log (log.log) there: the user above must be allowed to write in this directory.
 ; If you want to put the program in your home directory instead, remove 'ProtectHome=read-only' line below
-WorkingDirectory=/opt/turing-smart-screen-python/
+WorkingDirectory=/opt/turing-system-monitor/
 
-ExecStart=python3 main.py
+ExecStart=/opt/turing-system-monitor/main
 
-; Always restart the script
+; Always restart the program
 Restart=always
 
 ; cf. https://www.darkcoding.net/software/the-joy-of-systemd/
