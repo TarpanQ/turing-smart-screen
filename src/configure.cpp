@@ -141,7 +141,7 @@ const std::map<std::pair<std::string, std::string>, std::string> model_and_size_
 
 /** @brief LibreHardwareMonitor (LHM) is for Windows platforms only */
 const std::vector<std::pair<std::string, std::string>> hw_lib_map = {
-    {"AUTO", "Automatic"}, {"PYTHON", "Python libraries"}, {"STUB", "Fake random data"}, {"STATIC", "Fake static data"}};
+    {"AUTO", "Automatic"}, {"PYTHON", "Linux system files"}, {"STUB", "Fake random data"}, {"STATIC", "Fake static data"}};
 const std::vector<std::pair<bool, std::string>> reverse_map = {{false, "classic"}, {true, "reverse"}};
 const std::vector<std::pair<std::string, std::string>> weather_unit_map = {
     {"metric", "metric - °C"}, {"imperial", "imperial - °F"}, {"standard", "standard - °K"}};
@@ -1115,9 +1115,10 @@ void TuringConfigWindow::on_hwlib_change()
     eth_cb.set_sensitive(!fake);
     wl_cb.set_sensitive(!fake);
 
-    const bool python = hwlib == "PYTHON" || hwlib == "AUTO";
-    cpu_fan_label.set_visible(python);
-    cpu_fan_cb.set_visible(python);
+    // "PYTHON" is the name kept from the Python version for the sensors read from the Linux system files
+    const bool system_sensors = hwlib == "PYTHON" || hwlib == "AUTO";
+    cpu_fan_label.set_visible(system_sensors);
+    cpu_fan_cb.set_visible(system_sensors);
 }
 
 void TuringConfigWindow::show_hide_brightness_warning(DisplayTab &tab)
