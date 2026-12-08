@@ -12,7 +12,7 @@
 - Each other `.cpp` file has a `.h` file with the same base name, in the same directory.
 - Unit tests live in `tests/cpp/` (GoogleTest), with the same layout as `src/library/`.
 - `config.json` and `res/` (themes, fonts, images) are user data and resources, used as-is by the programs. The keys of `config.json` are described in `README.config`.
-- Not converted and kept: `library/pythoncheck.py`, `library/sensors/sensors_librehardwaremonitor.py` (Windows only), `tools/windows-installer/`, `external/LibreHardwareMonitor/`.
+- Not converted and kept: `tools/windows-installer/`, `external/LibreHardwareMonitor/`.
 
 ## Build and tests
 - Build with the root `Makefile` (C++20, g++, dependencies found with `pkg-config`; `PLATFORM=linux|windows` is detected): `make deps` checks the dependencies, `make` builds everything, `make test` runs the unit tests, `make clean` removes `build/`. On Windows, `make dist` assembles `dist/turing-system-monitor/` (programs in `bin/` with their DLLs, resources), packaged by `tools/windows-installer/turing-system-monitor.iss` (Inno Setup).
